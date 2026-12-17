@@ -10,6 +10,7 @@ let currentPhone = "";
 function generate() {
   let name = document.getElementById("student").value.trim();
   let className = document.getElementById("className").value.trim();
+  let term = document.getElementById("term").value;
   let phone = document.getElementById("phone").value.trim();
   let total = Number(document.getElementById("total").value);
   let paid = Number(document.getElementById("paid").value);
@@ -29,7 +30,7 @@ function generate() {
     return;
   }
   if (!phone) {
-    alert("Please enter Parent Phone so we can send SMS in 1 tap.");
+    alert("Please enter Parent Phone so we can send SMS / WhatsApp in 1 tap.");
     return;
   }
 
@@ -37,8 +38,8 @@ function generate() {
   let receiptNo = "EDU-" + String(records.length + 1).padStart(3, "0");
   let date = new Date().toLocaleDateString("en-KE");
 
-  // SMS Template - with School Name
-  currentSMS = `Glorious Kids Education Centre, Saika - EduLedger: Received KSh ${paid} for ${name} (${className}) via ${method} on ${date}. Balance: KSh ${balance}. Receipt No: ${receiptNo}. Springs of Excellence. Thank you.`;
+  // SMS / WhatsApp Message - with School Name + Term
+  currentSMS = `Glorious Kids Education Centre, Saika - EduLedger: Received KSh ${paid} for ${name} (${className}, ${term}) via ${method} on ${date}. Balance: KSh ${balance}. Receipt No: ${receiptNo}. Springs of Excellence. Thank you.`;
   currentPhone = phone;
 
   document.getElementById("receipt").style.display = "block";
@@ -50,21 +51,23 @@ function generate() {
     <b>Receipt No:</b> ${receiptNo}<br>
     <b>Date:</b> ${date}<br>
     <b>Student:</b> ${name} (${className})<br>
+    <b>Term:</b> ${term}<br>
     <b>Parent Phone:</b> ${phone}<br>
     <b>Method:</b> ${method}<br>
     <b>Total Fees:</b> KSh ${total}<br>
     <b>Paid:</b> KSh ${paid}<br>
     <b>Balance:</b> <b>KSh ${balance}</b><br><br>
-    <i> SMS to parent:</i><br>
+    <i> Message to parent:</i><br>
     <span style="background:#f0fdf4; padding:8px; display:block; border-radius:8px;">${currentSMS}</span>
     <p style="text-align:center; font-size:12px; margin-top:10px;">Thank you for choosing Glorious Kids Education Centre<br><i>"Springs of Excellence"</i><br><small>System built by Precious Ndegwa</small></p>
   `;
 
   document.getElementById("sendBtn").style.display = "block";
+  document.getElementById("whatsappBtn").style.display = "block";
   document.getElementById("copyBtn").style.display = "block";
 
   // Save record
-  records.push({ name, className, phone, total, paid, balance, method, receiptNo, date });
+  records.push({ name, className, term, phone, total, paid, balance, method, receiptNo, date });
   localStorage.setItem("eduleder_records", JSON.stringify(records));
   showRecords();
 
@@ -91,9 +94,28 @@ function sendSMS() {
   window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(currentSMS)}`;
 }
 
+function sendWhatsApp() {
+  // WhatsApp: Opens WhatsApp with parent number + receipt message already filled
+  // Free, no SMS cost. Teacher just taps SEND in WhatsApp.
+  let phone = currentPhone || document.getElementById("phone").value.trim();
+
+  if (!phone) {
+    alert("Please enter Parent Phone number first, e.g 0722000001");
+    return;
+  }
+
+  // WhatsApp needs 254722... format, NO + , NO spaces
+  let cleanPhone = phone.replace(/\s/g, "").replace("+", "");
+  if (cleanPhone.startsWith("0")) {
+    cleanPhone = "254" + cleanPhone.slice(1);
+  }
+
+  window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(currentSMS)}`, "_blank");
+}
+
 function copySMS() {
   navigator.clipboard.writeText(currentSMS).then(() => {
-    alert("SMS copied! Now open SMS app, paste and send to parent.");
+    alert("Message copied! Now open SMS / WhatsApp, paste and send to parent.");
   });
 }
 
@@ -109,7 +131,7 @@ function showRecords() {
   // Show newest first
   document.getElementById("records").innerHTML = filtered.reverse().map(r => `
     <div class="record-item">
-      <b>${r.receiptNo}</b> - ${r.name} (${r.className})<br>
+      <b>${r.receiptNo}</b> - ${r.name} (${r.className}, ${r.term || "Term 1"})<br>
       Paid: KSh ${r.paid} via ${r.method} | Balance: KSh ${r.balance}<br>
       <small>${r.date}</small>
     </div>
@@ -123,6 +145,7 @@ function clearAll() {
     showRecords();
     document.getElementById("receipt").style.display = "none";
     document.getElementById("sendBtn").style.display = "none";
+    document.getElementById("whatsappBtn").style.display = "none";
     document.getElementById("copyBtn").style.display = "none";
   }
 }
