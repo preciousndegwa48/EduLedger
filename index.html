@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduLedger - One Entry. One Truth.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>📒 EduLedger</h1>
+      <p>One Entry. One Truth.</p>
+      <span class="badge">For Schools • Tuition Centres • Colleges</span>
+    </div>
+
+    <div class="card">
+      <h2>Record Payment</h2>
+
+      <label>Student Name</label>
+      <input id="student" type="text" placeholder="e.g Kamau Mwangi">
+
+      <label>Class</label>
+      <input id="className" type="text" placeholder="e.g Grade 5">
+
+      <label>Parent Phone</label>
+      <input id="phone" type="tel" placeholder="e.g 0722000001">
+
+      <label>Total Fees for Term (KSh)</label>
+      <input id="total" type="number" placeholder="e.g 20000">
+
+      <label>Amount Paid Now (KSh)</label>
+      <input id="paid" type="number" placeholder="e.g 5000">
+
+      <label>Payment Method</label>
+      <select id="method">
+        <option value="M-Pesa">M-Pesa</option>
+        <option value="Cash">Cash</option>
+        <option value="Bank">Bank</option>
+      </select>
+
+      <button onclick="generate()">Generate Receipt</button>
+    </div>
+
+    <div id="receipt" class="receipt" style="display:none"></div>
+    <button id="copyBtn" onclick="copySMS()" style="display:none">📋 Copy SMS & Send to Parent</button>
+
+    <div class="card">
+      <h2>Search Records</h2>
+      <input id="search" type="text" placeholder="Search student name..." oninput="showRecords()">
+      <div id="records"></div>
+      <button class="danger" onclick="clearAll()">Clear All Records</button>
+    </div>
+
+    <p class="footer">EduLedger © 2026 • Built for Kenyan Schools • SMS works on kabambe, no internet needed for parent</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
