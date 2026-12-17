@@ -5,6 +5,7 @@
 
 let records = JSON.parse(localStorage.getItem("eduleder_records") || "[]");
 let currentSMS = "";
+let currentWhatsApp = "";
 let currentPhone = "";
 
 function generate() {
@@ -38,8 +39,13 @@ function generate() {
   let receiptNo = "EDU-" + String(records.length + 1).padStart(3, "0");
   let date = new Date().toLocaleDateString("en-KE");
 
-  // SMS / WhatsApp Message - with School Name + Term
+  // 1. SMS Message - SHORT, because SMS costs money
   currentSMS = `Glorious Kids Education Centre, Saika - EduLedger: Received KSh ${paid} for ${name} (${className}, ${term}) via ${method} on ${date}. Balance: KSh ${balance}. Receipt No: ${receiptNo}. Springs of Excellence. Thank you.`;
+
+  // 2. WhatsApp Message - PRETTY RECEIPT, because WhatsApp is FREE
+  // *bold* works in WhatsApp
+  currentWhatsApp = `*📒 GLORIOUS KIDS EDUCATION CENTRE*\n*Springs of Excellence - Saika, Nairobi*\n--------------------------------\n*OFFICIAL RECEIPT*\n--------------------------------\n*Receipt No:* ${receiptNo}\n*Date:* ${date}\n*Student:* ${name}\n*Class:* ${className}\n*Term:* ${term}\n*Method:* ${method}\n*Total Fees:* KSh ${total}\n*Paid:* KSh ${paid}\n*Balance:* KSh ${balance}\n--------------------------------\nThank you for choosing Glorious Kids!\n*Springs of Excellence*\nEduLedger by Precious Ndegwa`;
+
   currentPhone = phone;
 
   document.getElementById("receipt").style.display = "block";
@@ -95,7 +101,7 @@ function sendSMS() {
 }
 
 function sendWhatsApp() {
-  // WhatsApp: Opens WhatsApp with parent number + receipt message already filled
+  // WhatsApp: Opens WhatsApp with parent number + PRETTY RECEIPT already filled
   // Free, no SMS cost. Teacher just taps SEND in WhatsApp.
   let phone = currentPhone || document.getElementById("phone").value.trim();
 
@@ -110,7 +116,7 @@ function sendWhatsApp() {
     cleanPhone = "254" + cleanPhone.slice(1);
   }
 
-  window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(currentSMS)}`, "_blank");
+  window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(currentWhatsApp)}`, "_blank");
 }
 
 function copySMS() {
