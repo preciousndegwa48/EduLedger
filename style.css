@@ -12,6 +12,7 @@ body {
 
 .header { text-align: center; margin-bottom: 15px; }
 .header h1 { color: #16a34a; margin: 0; font-size: 32px; }
+.header h2 { font-size: 20px; }
 .header p { margin: 5px 0; font-weight: bold; }
 .badge {
   background: #dcfce7;
@@ -59,7 +60,7 @@ button {
 
 button:active { background: #15803d; }
 
-#copyBtn { background: #0ea5e9; }
+#sendBtn { background: #0ea5e9; }
 
 .danger { background: #ef4444; margin-top: 10px; }
 
@@ -81,4 +82,4 @@ button:active { background: #15803d; }
   line-height: 1.5;
 }
 
-.footer { text-align: center; font-size: 12px; color: #6b7280; margin-top: 20px; }
+.footer { text-align: center; font-size: 12px; color: #6b7280; margin-top: 20px; line-height: 1.6; }
