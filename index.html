@@ -25,6 +25,13 @@
       <label>Class</label>
       <input id="className" type="text" placeholder="e.g Grade 5">
 
+      <label>Term</label>
+      <select id="term">
+        <option value="Term 1">Term 1</option>
+        <option value="Term 2">Term 2</option>
+        <option value="Term 3">Term 3</option>
+      </select>
+
       <label>Parent Phone</label>
       <input id="phone" type="tel" placeholder="e.g 0722000001">
 
@@ -46,6 +53,7 @@
 
     <div id="receipt" class="receipt" style="display:none"></div>
     <button id="sendBtn" onclick="sendSMS()" style="display:none">📩 Send SMS to Parent — 1 Tap</button>
+    <button id="whatsappBtn" onclick="sendWhatsApp()" style="display:none; background:#25D366; margin-top:8px;">💬 Send Receipt via WhatsApp — Free</button>
     <button id="copyBtn" onclick="copySMS()" style="display:none; background:#6b7280; margin-top:8px;">📋 Or Copy SMS Manually</button>
 
     <div class="card">
